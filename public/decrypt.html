@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Descifrado AES-256</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    class="min-h-screen bg-gradient-to-br from-green-600 via-teal-600 to-blue-700"
+  >
+    <div class="min-h-screen flex items-center justify-center p-4">
+      <div class="w-full max-w-2xl">
+        <div class="bg-white/90 backdrop-blur-lg rounded-2xl shadow-2xl p-8">
+          <h1 class="text-3xl font-bold text-gray-800 mb-2">
+            Descifrado AES-256
+          </h1>
+          <p class="text-gray-600 mb-8">
+            Introduce el IV y el texto cifrado para descifrarlo
+          </p>
+
+          <div class="space-y-6">
+            <div>
+              <label
+                for="iv"
+                class="block text-sm font-medium text-gray-700 mb-2"
+                >IV (Hexadecimal)</label
+              >
+              <input
+                type="text"
+                id="iv"
+                placeholder="Introduce el vector de inicialización..."
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 font-mono text-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent transition duration-200 outline-none"
+              />
+            </div>
+
+            <div>
+              <label
+                for="encrypted"
+                class="block text-sm font-medium text-gray-700 mb-2"
+                >Texto Cifrado (Hexadecimal)</label
+              >
+              <textarea
+                id="encrypted"
+                rows="4"
+                placeholder="Pega aquí el texto cifrado en formato hexadecimal..."
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 font-mono text-sm resize-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition duration-200 outline-none"
+              ></textarea>
+            </div>
+
+            <button
+              onclick="decrypt()"
+              class="w-full bg-gradient-to-r from-teal-600 to-blue-600 text-white font-semibold py-3 rounded-lg hover:from-teal-700 hover:to-blue-700 transform hover:scale-105 transition duration-200 shadow-lg"
+            >
+              🔓 Descifrar Mensaje
+            </button>
+
+            <div>
+              <label
+                for="result"
+                class="block text-sm font-medium text-gray-700 mb-2"
+                >Resultado</label
+              >
+              <textarea
+                id="result"
+                rows="6"
+                readonly
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 font-mono text-sm resize-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition duration-200 outline-none"
+                placeholder="El resultado del descifrado aparecerá aquí..."
+              ></textarea>
+            </div>
+
+            <div class="flex gap-4">
+              <button
+                onclick="window.location.href='/dashboard.html'"
+                class="flex-1 bg-gray-600 text-white font-semibold py-3 rounded-lg hover:bg-gray-700 transition duration-200 shadow-lg"
+              >
+                Volver al Dashboard
+              </button>
+              <a
+                href="/encrypt.html"
+                class="flex-1 bg-indigo-600 text-white font-semibold py-3 rounded-lg hover:bg-indigo-700 transition duration-200 shadow-lg text-center"
+              >
+                Ir a Cifrado
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      async function decrypt() {
+        const iv = document.getElementById("iv").value.trim();
+        const encrypted = document.getElementById("encrypted").value.trim();
+
+        if (!iv || !encrypted) {
+          alert("Por favor, completa ambos campos");
+          return;
+        }
+
+        try {
+          const response = await fetch("/decrypt", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ iv, encrypted }),
+          });
+
+          const data = await response.json();
+          document.getElementById("result").value = JSON.stringify(
+            data,
+            null,
+            2
+          );
+        } catch (error) {
+          alert("Error al descifrar el mensaje");
+          console.error(error);
+        }
+      }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </body>
+</html>

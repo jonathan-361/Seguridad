@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cifrado AES-256</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    class="min-h-screen bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900"
+  >
+    <!-- Navbar -->
+    <nav class="bg-white/10 backdrop-blur-md border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <a href="/dashboard.html" class="flex items-center space-x-3 group">
+            <svg
+              class="w-6 h-6 text-white/60 group-hover:text-white transition"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M10 19l-7-7m0 0l7-7m-7 7h18"
+              />
+            </svg>
+            <span
+              class="text-white/60 group-hover:text-white transition font-medium"
+              >Volver</span
+            >
+          </a>
+          <div class="flex items-center space-x-3">
+            <div
+              class="bg-gradient-to-br from-blue-500 to-purple-600 p-2 rounded-lg"
+            >
+              <svg
+                class="w-5 h-5 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                />
+              </svg>
+            </div>
+            <span class="text-white font-semibold">Cifrado</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <!-- Header con animación -->
+      <div class="text-center mb-12">
+        <div
+          class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl mb-6 shadow-2xl animate-pulse"
+        >
+          <svg
+            class="w-10 h-10 text-white"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+            />
+          </svg>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">
+          Cifrado AES-256
+        </h1>
+        <p class="text-purple-200 text-lg max-w-2xl mx-auto">
+          Protege tus mensajes con encriptación de nivel militar. El estándar de
+          seguridad más alto disponible.
+        </p>
+      </div>
+
+      <!-- Panel principal -->
+      <div
+        class="bg-white/10 backdrop-blur-xl rounded-3xl shadow-2xl p-8 border border-white/20 mb-8"
+      >
+        <!-- Alert de info -->
+        <div
+          class="bg-blue-500/20 border border-blue-400/30 rounded-xl p-4 mb-8 flex items-start space-x-3"
+        >
+          <svg
+            class="w-6 h-6 text-blue-300 flex-shrink-0 mt-0.5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
+          </svg>
+          <div>
+            <p class="text-blue-100 text-sm font-medium">
+              Los mensajes se cifran localmente en tu navegador antes de ser
+              enviados al servidor.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Input del mensaje -->
+          <div>
+            <label
+              for="msg"
+              class="flex items-center text-sm font-semibold text-white mb-3"
+            >
+              <svg
+                class="w-5 h-5 mr-2 text-purple-300"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"
+                />
+              </svg>
+              Mensaje a cifrar
+            </label>
+            <div class="relative">
+              <textarea
+                id="msg"
+                rows="4"
+                placeholder="Escribe aquí el mensaje que deseas cifrar..."
+                class="w-full px-4 py-4 rounded-xl border-2 border-white/20 bg-white/5 text-white placeholder-purple-300/50 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition duration-200 outline-none resize-none backdrop-blur-sm"
+              ></textarea>
+              <div
+                class="absolute bottom-3 right-3 text-purple-300/50 text-xs"
+                id="charCount"
+              >
+                0 caracteres
+              </div>
+            </div>
+          </div>
+
+          <!-- Botón de cifrar -->
+          <button
+            onclick="encrypt()"
+            class="w-full bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white font-bold py-4 rounded-xl hover:from-blue-700 hover:via-purple-700 hover:to-pink-700 transform hover:scale-[1.02] active:scale-[0.98] transition duration-200 shadow-xl hover:shadow-2xl flex items-center justify-center space-x-3"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+              />
+            </svg>
+            <span>Cifrar mensaje</span>
+          </button>
+
+          <!-- Resultado -->
+          <div>
+            <label
+              for="result"
+              class="flex items-center justify-between text-sm font-semibold text-white mb-3"
+            >
+              <span class="flex items-center">
+                <svg
+                  class="w-5 h-5 mr-2 text-green-300"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+                Resultado cifrado
+              </span>
+              <button
+                onclick="copyResult()"
+                class="text-xs bg-white/10 hover:bg-white/20 px-3 py-1 rounded-lg transition duration-200 flex items-center space-x-1"
+                id="copyBtn"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+                  />
+                </svg>
+                <span>Copiar</span>
+              </button>
+            </label>
+            <textarea
+              id="result"
+              rows="8"
+              readonly
+              class="w-full px-4 py-4 rounded-xl border-2 border-white/20 bg-white/5 text-green-300 font-mono text-sm resize-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition duration-200 outline-none backdrop-blur-sm"
+              placeholder="El texto cifrado aparecerá aquí..."
+            ></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navegación -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <a
+          href="/decrypt.html"
+          class="group bg-gradient-to-r from-emerald-600 to-teal-600 rounded-2xl p-6 hover:from-emerald-700 hover:to-teal-700 transform hover:scale-[1.02] transition duration-200 shadow-xl"
+        >
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-emerald-100 text-sm font-medium mb-1">
+                Siguiente paso
+              </div>
+              <div class="text-white font-bold text-lg">Descifrar mensaje</div>
+            </div>
+            <svg
+              class="w-8 h-8 text-white group-hover:translate-x-1 transition"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M13 7l5 5m0 0l-5 5m5-5H6"
+              />
+            </svg>
+          </div>
+        </a>
+
+        <a
+          href="/dashboard.html"
+          class="group bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 hover:bg-white/20 transition duration-200"
+        >
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-purple-200 text-sm font-medium mb-1">
+                Regresar
+              </div>
+              <div class="text-white font-bold text-lg">Dashboard</div>
+            </div>
+            <svg
+              class="w-8 h-8 text-white/60 group-hover:text-white transition"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+              />
+            </svg>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <script>
+      let token = localStorage.getItem("token");
+
+      // Contador de caracteres
+      document.getElementById("msg").addEventListener("input", function () {
+        const count = this.value.length;
+        document.getElementById("charCount").textContent =
+          count + " caracteres";
+      });
+
+      async function encrypt() {
+        const text = document.getElementById("msg").value;
+
+        if (!text) {
+          showNotification("Por favor, escribe un mensaje", "error");
+          return;
+        }
+
+        try {
+          const r = await fetch("/encrypt", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: "Bearer " + token,
+            },
+            body: JSON.stringify({ text }),
+          });
+
+          const encrypted = await r.text();
+          document.getElementById("result").value = encrypted;
+          showNotification("Mensaje cifrado exitosamente", "success");
+        } catch (error) {
+          showNotification("Error al cifrar el mensaje", "error");
+          console.error(error);
+        }
+      }
+
+      function copyResult() {
+        const result = document.getElementById("result");
+        if (!result.value) {
+          showNotification("No hay nada que copiar", "error");
+          return;
+        }
+
+        result.select();
+        document.execCommand("copy");
+        showNotification("Copiado al portapapeles", "success");
+      }
+
+      function showNotification(message, type) {
+        const color = type === "success" ? "bg-green-500" : "bg-red-500";
+        const notification = document.createElement("div");
+        notification.className = `fixed top-4 right-4 ${color} text-white px-6 py-3 rounded-lg shadow-xl z-50 transform transition-all duration-300`;
+        notification.textContent = message;
+        document.body.appendChild(notification);
+
+        setTimeout(() => {
+          notification.style.opacity = "0";
+          setTimeout(() => notification.remove(), 300);
+        }, 3000);
+      }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </body>
+</html>
